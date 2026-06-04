@@ -1,0 +1,395 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.screen{display:none;padding:1.5rem 0}
+.screen.active{display:block}
+h2{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:1.25rem}
+.field-group{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.field{display:flex;flex-direction:column;gap:4px}
+label{font-size:12px;color:var(--color-text-secondary);font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+input[type=number],input[type=text]{width:100%}
+.btn-primary{background:var(--color-text-primary);color:var(--color-background-primary);border:none;padding:10px 20px;border-radius:var(--border-radius-md);font-size:14px;font-weight:500;cursor:pointer;width:100%;margin-top:.75rem}
+.btn-primary:hover{opacity:.85}
+.btn-secondary{background:transparent;border:0.5px solid var(--color-border-secondary);padding:9px 20px;border-radius:var(--border-radius-md);font-size:14px;cursor:pointer;color:var(--color-text-primary);width:100%;margin-top:.5rem}
+.btn-secondary:hover{background:var(--color-background-secondary)}
+.macro-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:1rem}
+.macro-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px}
+.macro-card .mlabel{font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.macro-card .mvalue{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.macro-card .msub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.macro-card.danger .mvalue{color:var(--color-text-danger)}
+.macro-card.warn .mvalue{color:#BA7517}
+.macro-card.ok .mvalue{color:var(--color-text-success)}
+.progress-bar{height:4px;background:var(--color-border-tertiary);border-radius:2px;margin-top:6px;overflow:hidden}
+.progress-fill{height:100%;border-radius:2px;transition:width .4s}
+
+.budget-card{border-radius:var(--border-radius-md);padding:14px 16px;margin-bottom:1rem;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);display:flex;align-items:center;gap:14px}
+.budget-card .budget-icon{font-size:24px;flex-shrink:0}
+.budget-card .budget-body{flex:1;min-width:0}
+.budget-card .budget-label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-secondary);margin-bottom:3px}
+.budget-card .budget-row{display:flex;align-items:baseline;gap:8px}
+.budget-card .budget-main{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.budget-card .budget-sub{font-size:12px;color:var(--color-text-secondary)}
+.budget-card.ok{border-color:var(--color-border-success);background:var(--color-background-success)}
+.budget-card.ok .budget-main{color:var(--color-text-success)}
+.budget-card.warn{border-color:var(--color-border-warning);background:var(--color-background-warning)}
+.budget-card.warn .budget-main{color:#BA7517}
+.budget-card.danger{border-color:var(--color-border-danger);background:var(--color-background-danger)}
+.budget-card.danger .budget-main{color:var(--color-text-danger)}
+.overflow-badge{display:inline-block;font-size:11px;background:var(--color-background-danger);color:var(--color-text-danger);padding:2px 8px;border-radius:var(--border-radius-md);margin-left:6px;vertical-align:middle}
+
+.cart-item{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.cart-item .iname{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.cart-item .imeta{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.remove{background:none;border:none;cursor:pointer;color:var(--color-text-secondary);font-size:16px;padding:2px 6px;border-radius:4px}
+.remove:hover{color:var(--color-text-danger);background:var(--color-background-danger)}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:1.25rem 0}
+.add-form{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.add-form h3{font-size:15px;font-weight:500;margin-bottom:1rem;color:var(--color-text-primary)}
+.empty-cart{text-align:center;padding:1.5rem;color:var(--color-text-secondary);font-size:14px}
+.section-title{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-secondary);margin-bottom:.75rem}
+
+.scan-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border:1.5px dashed var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;cursor:pointer;color:var(--color-text-secondary);font-size:13px;margin-bottom:1rem;transition:border-color .2s,color .2s}
+.scan-btn:hover{border-color:var(--color-text-primary);color:var(--color-text-primary)}
+.scan-btn i{font-size:20px}
+.scan-status{display:none;align-items:center;gap:10px;padding:10px 14px;background:var(--color-background-info);border-radius:var(--border-radius-md);margin-bottom:1rem;font-size:13px;color:var(--color-text-info)}
+.scan-status.active{display:flex}
+.scan-status.error{background:var(--color-background-danger);color:var(--color-text-danger)}
+.scan-status.success{background:var(--color-background-success);color:var(--color-text-success)}
+.preview-wrap{display:none;margin-bottom:1rem;position:relative}
+.preview-wrap.visible{display:block}
+.preview-wrap img{width:100%;max-height:160px;object-fit:cover;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary)}
+.preview-wrap .clear-img{position:absolute;top:6px;right:6px;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px}
+.spinner{width:16px;height:16px;border:2px solid transparent;border-top-color:currentColor;border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.autofilled{animation:flash .5s ease}
+@keyframes flash{0%{background:var(--color-background-success)}100%{background:transparent}}
+
+.currency-wrap{position:relative;display:flex;align-items:center}
+.currency-wrap .currency-sym{position:absolute;left:10px;font-size:13px;color:var(--color-text-secondary);pointer-events:none}
+.currency-wrap input{padding-left:22px!important}
+.section-divider{display:flex;align-items:center;gap:8px;margin:1rem 0 .75rem}
+.section-divider span{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-secondary);white-space:nowrap}
+.section-divider::before,.section-divider::after{content:'';flex:1;border-top:0.5px solid var(--color-border-tertiary)}
+</style>
+
+<h2 class="sr-only">Monthly macro and budget tracker</h2>
+
+<div id="screen-goals" class="screen active">
+  <h2>Monthly goals</h2>
+  <div class="section-divider"><span>Nutrition</span></div>
+  <div class="field-group">
+    <div class="field"><label>Protein (g)</label><input type="number" id="g-protein" placeholder="e.g. 1800" min="0"></div>
+    <div class="field"><label>Carbs (g)</label><input type="number" id="g-carbs" placeholder="e.g. 6000" min="0"></div>
+    <div class="field"><label>Fat (g)</label><input type="number" id="g-fat" placeholder="e.g. 2400" min="0"></div>
+    <div class="field"><label>Calories</label><input type="number" id="g-calories" placeholder="e.g. 60000" min="0"></div>
+  </div>
+  <div class="section-divider"><span>Budget</span></div>
+  <div style="display:grid;grid-template-columns:80px 1fr;gap:10px;margin-bottom:1rem;align-items:end">
+    <div class="field">
+      <label>Currency</label>
+      <input type="text" id="g-currency" placeholder="DOP" maxlength="5" style="text-transform:uppercase">
+    </div>
+    <div class="field">
+      <label>Monthly budget</label>
+      <div class="currency-wrap">
+        <span class="currency-sym" id="sym-preview">$</span>
+        <input type="number" id="g-budget" placeholder="e.g. 15000" min="0" step="0.01">
+      </div>
+    </div>
+  </div>
+  <button class="btn-primary" onclick="confirmGoals()">Confirm goals</button>
+</div>
+
+<div id="screen-tracker" class="screen">
+  <div class="section-title">Monthly remaining</div>
+  <div id="budget-card-wrap"></div>
+  <div class="macro-grid" id="macro-cards"></div>
+  <hr class="divider">
+  <div class="section-title">Cart</div>
+  <div id="cart-list"></div>
+
+  <div class="add-form" id="product-form">
+    <h3>Add a product</h3>
+    <button class="scan-btn" onclick="triggerFileInput()" id="scan-btn">
+      <i class="ti ti-camera" aria-hidden="true"></i>
+      Scan nutrition label (EN / ES)
+    </button>
+    <input type="file" id="img-input" accept="image/*" capture="environment" style="display:none" onchange="handleImage(event)">
+    <div class="preview-wrap" id="preview-wrap">
+      <img id="preview-img" src="" alt="Nutrition label preview">
+      <button class="clear-img" onclick="clearImage()" aria-label="Remove image"><i class="ti ti-x" style="font-size:12px" aria-hidden="true"></i></button>
+    </div>
+    <div class="scan-status" id="scan-status">
+      <div class="spinner" id="scan-spinner"></div>
+      <span id="scan-msg">Reading label…</span>
+    </div>
+    <div class="field" style="margin-bottom:10px"><label>Product name</label><input type="text" id="p-name" placeholder="e.g. Chicken breast 100g"></div>
+    <div class="field-group" style="margin-bottom:10px">
+      <div class="field"><label>Protein (g)</label><input type="number" id="p-protein" placeholder="0" min="0" step="0.1"></div>
+      <div class="field"><label>Carbs (g)</label><input type="number" id="p-carbs" placeholder="0" min="0" step="0.1"></div>
+      <div class="field"><label>Fat (g)</label><input type="number" id="p-fat" placeholder="0" min="0" step="0.1"></div>
+      <div class="field"><label>Calories</label><input type="number" id="p-cal" placeholder="0" min="0" step="1"></div>
+    </div>
+    <div class="field-group" style="margin-bottom:0">
+      <div class="field">
+        <label>Price <span id="price-currency-label" style="font-weight:400;text-transform:none"></span></label>
+        <div class="currency-wrap">
+          <span class="currency-sym" id="price-sym">$</span>
+          <input type="number" id="p-price" placeholder="0.00" min="0" step="0.01">
+        </div>
+      </div>
+      <div class="field"><label>Quantity</label><input type="number" id="p-qty" placeholder="1" min="1" value="1"></div>
+    </div>
+    <button class="btn-primary" style="margin-top:.75rem" onclick="addProduct()"><i class="ti ti-check" aria-hidden="true"></i> OK – add to cart</button>
+  </div>
+
+  <button class="btn-secondary" onclick="focusAdd()" style="display:flex;align-items:center;justify-content:center;gap:6px"><i class="ti ti-plus" aria-hidden="true"></i> Add another product</button>
+  <hr class="divider">
+  <button class="btn-secondary" style="font-size:13px;width:auto;padding:7px 14px;margin-top:0" onclick="resetAll()"><i class="ti ti-arrow-left" aria-hidden="true"></i> Reset & change goals</button>
+</div>
+
+<script>
+let goals={protein:0,carbs:0,fat:0,calories:0,budget:0,currency:'$'};
+let cart=[];
+let currentImageB64=null;
+let currentImageType=null;
+
+document.getElementById('g-currency').addEventListener('input',function(){
+  const v=this.value.toUpperCase().trim()||'$';
+  document.getElementById('sym-preview').textContent=v;
+  document.getElementById('price-sym').textContent=v;
+});
+
+function confirmGoals(){
+  const p=parseFloat(document.getElementById('g-protein').value)||0;
+  const c=parseFloat(document.getElementById('g-carbs').value)||0;
+  const f=parseFloat(document.getElementById('g-fat').value)||0;
+  const cal=parseFloat(document.getElementById('g-calories').value)||0;
+  const budget=parseFloat(document.getElementById('g-budget').value)||0;
+  const currency=document.getElementById('g-currency').value.trim().toUpperCase()||'$';
+  if(!p&&!c&&!f&&!cal&&!budget){alert('Please enter at least one goal.');return;}
+  goals={protein:p,carbs:c,fat:f,calories:cal,budget,currency};
+  document.getElementById('price-sym').textContent=currency;
+  document.getElementById('price-currency-label').textContent='('+currency+')';
+  document.getElementById('screen-goals').classList.remove('active');
+  document.getElementById('screen-tracker').classList.add('active');
+  renderTracker();
+}
+
+function totals(){
+  let t={protein:0,carbs:0,fat:0,calories:0,spent:0};
+  cart.forEach(item=>{
+    t.protein+=item.protein*item.qty;
+    t.carbs+=item.carbs*item.qty;
+    t.fat+=item.fat*item.qty;
+    t.calories+=item.calories*item.qty;
+    t.spent+=item.price*item.qty;
+  });
+  return t;
+}
+
+function statusClass(remaining,goal){
+  if(goal===0)return'';
+  const pct=remaining/goal;
+  if(pct<0)return'danger';
+  if(pct<0.2)return'warn';
+  return'ok';
+}
+
+function barColor(cls){
+  if(cls==='danger')return'var(--color-background-danger)';
+  if(cls==='warn')return'#EF9F27';
+  return'var(--color-background-success)';
+}
+
+function fmt(n){return n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});}
+
+function renderBudgetCard(){
+  const wrap=document.getElementById('budget-card-wrap');
+  if(!goals.budget){wrap.innerHTML='';return;}
+  const t=totals();
+  const remaining=goals.budget-t.spent;
+  const overflow=remaining<0;
+  const pct=Math.min(100,Math.round((t.spent/goals.budget)*100));
+  const cls=statusClass(remaining,goals.budget);
+  const cur=goals.currency;
+  const icon=overflow?'ti-alert-triangle':cls==='warn'?'ti-wallet':'ti-wallet';
+  wrap.innerHTML=`<div class="budget-card ${cls}">
+    <i class="ti ${icon} budget-icon" aria-hidden="true"></i>
+    <div class="budget-body">
+      <div class="budget-label">Budget remaining</div>
+      <div class="budget-row">
+        <div class="budget-main">${overflow?'-':''}${cur} ${fmt(Math.abs(remaining))}${overflow?'<span class="overflow-badge">over budget</span>':''}</div>
+      </div>
+      <div class="budget-sub">${cur} ${fmt(t.spent)} spent of ${cur} ${fmt(goals.budget)}</div>
+      <div class="progress-bar" style="margin-top:6px"><div class="progress-fill" style="width:${pct}%;background:${barColor(cls)}"></div></div>
+    </div>
+  </div>`;
+}
+
+function renderMacroCards(){
+  const t=totals();
+  const macros=[
+    {key:'protein',label:'Protein',unit:'g'},
+    {key:'carbs',label:'Carbs',unit:'g'},
+    {key:'fat',label:'Fat',unit:'g'},
+    {key:'calories',label:'Calories',unit:'kcal'},
+  ];
+  const container=document.getElementById('macro-cards');
+  container.innerHTML=macros.map(m=>{
+    const goal=goals[m.key];
+    const consumed=t[m.key];
+    const remaining=goal-consumed;
+    const pct=goal>0?Math.min(100,Math.round((consumed/goal)*100)):0;
+    const cls=goal>0?statusClass(remaining,goal):'';
+    const overflow=remaining<0;
+    const dispVal=overflow?`+${Math.round(Math.abs(remaining))}`:Math.round(remaining);
+    return`<div class="macro-card ${cls}">
+      <div class="mlabel">${m.label}</div>
+      <div class="mvalue">${dispVal} ${m.unit}${overflow?'<span class="overflow-badge">over</span>':''}</div>
+      <div class="msub">${Math.round(consumed)} / ${goal||'–'} ${m.unit}</div>
+      ${goal>0?`<div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${barColor(cls)}"></div></div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function renderCart(){
+  const list=document.getElementById('cart-list');
+  if(cart.length===0){
+    list.innerHTML='<div class="empty-cart"><i class="ti ti-shopping-cart" style="font-size:28px;display:block;margin:0 auto 8px" aria-hidden="true"></i>No products yet</div>';
+    return;
+  }
+  const cur=goals.currency;
+  list.innerHTML=cart.map((item,i)=>`
+    <div class="cart-item">
+      <div>
+        <div class="iname">${item.name} <span style="font-size:12px;color:var(--color-text-secondary);">×${item.qty}</span></div>
+        <div class="imeta">P: ${Math.round(item.protein*item.qty)}g · C: ${Math.round(item.carbs*item.qty)}g · F: ${Math.round(item.fat*item.qty)}g · ${Math.round(item.calories*item.qty)} kcal${item.price?` · ${cur} ${fmt(item.price*item.qty)}`:''}</div>
+      </div>
+      <button class="remove" onclick="removeItem(${i})" aria-label="Remove ${item.name}"><i class="ti ti-x" aria-hidden="true"></i></button>
+    </div>`).join('');
+}
+
+function renderTracker(){
+  renderBudgetCard();
+  renderMacroCards();
+  renderCart();
+}
+
+function addProduct(){
+  const name=document.getElementById('p-name').value.trim();
+  if(!name){alert('Please enter a product name.');return;}
+  const protein=parseFloat(document.getElementById('p-protein').value)||0;
+  const carbs=parseFloat(document.getElementById('p-carbs').value)||0;
+  const fat=parseFloat(document.getElementById('p-fat').value)||0;
+  const calories=parseFloat(document.getElementById('p-cal').value)||0;
+  const price=parseFloat(document.getElementById('p-price').value)||0;
+  const qty=parseInt(document.getElementById('p-qty').value)||1;
+  cart.push({name,protein,carbs,fat,calories,price,qty});
+  clearForm();
+  renderTracker();
+  document.getElementById('product-form').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function clearForm(){
+  ['p-name','p-protein','p-carbs','p-fat','p-cal','p-price'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('p-qty').value='1';
+  clearImage();
+}
+
+function removeItem(i){cart.splice(i,1);renderTracker();}
+
+function focusAdd(){
+  clearForm();
+  document.getElementById('p-name').focus();
+  document.getElementById('product-form').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function resetAll(){
+  cart=[];
+  goals={protein:0,carbs:0,fat:0,calories:0,budget:0,currency:'$'};
+  clearForm();
+  document.getElementById('screen-tracker').classList.remove('active');
+  document.getElementById('screen-goals').classList.add('active');
+}
+
+function triggerFileInput(){document.getElementById('img-input').click();}
+
+function handleImage(event){
+  const file=event.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    const dataUrl=e.target.result;
+    currentImageB64=dataUrl.split(',')[1];
+    currentImageType=file.type||'image/jpeg';
+    document.getElementById('preview-img').src=dataUrl;
+    document.getElementById('preview-wrap').classList.add('visible');
+    scanLabel(currentImageB64,currentImageType);
+  };
+  reader.readAsDataURL(file);
+  event.target.value='';
+}
+
+function clearImage(){
+  currentImageB64=null;currentImageType=null;
+  document.getElementById('preview-wrap').classList.remove('visible');
+  document.getElementById('preview-img').src='';
+  setScanStatus('idle');
+}
+
+function setScanStatus(state,msg=''){
+  const el=document.getElementById('scan-status');
+  const msgEl=document.getElementById('scan-msg');
+  const spinner=document.getElementById('scan-spinner');
+  el.className='scan-status';
+  if(state==='loading'){el.classList.add('active');spinner.style.display='block';msgEl.textContent='Reading label…';}
+  else if(state==='success'){el.classList.add('active','success');spinner.style.display='none';msgEl.textContent=msg||'Values filled in!';}
+  else if(state==='error'){el.classList.add('active','error');spinner.style.display='none';msgEl.textContent=msg||'Could not read label. Please fill manually.';}
+  else{el.style.display='none';}
+}
+
+async function scanLabel(b64,mediaType){
+  setScanStatus('loading');
+  const prompt=`You are a nutrition label parser. The image shows a nutrition facts label which may be in English or Spanish.
+Extract these values PER SERVING:
+- calories (kcal)
+- protein (grams)
+- total carbohydrates (grams) — in Spanish: "carbohidratos totales" or "hidratos de carbono"
+- total fat (grams) — in Spanish: "grasas totales" or "lípidos"
+
+Also try to identify the product name from any visible text on the label or packaging.
+
+Respond ONLY with a valid JSON object, no markdown, no extra text:
+{"name":"product name or empty string","calories":0,"protein":0,"carbs":0,"fat":0}
+
+If a value is not found, use 0. Round all numbers to one decimal place.`;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        messages:[{role:'user',content:[
+          {type:'image',source:{type:'base64',media_type:mediaType,data:b64}},
+          {type:'text',text:prompt}
+        ]}]
+      })
+    });
+    const data=await res.json();
+    const raw=data.content.map(b=>b.text||'').join('');
+    const parsed=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    ['protein','carbs','fat','calories'].forEach(f=>{
+      const el=document.getElementById('p-'+f);
+      if(parsed[f]){el.value=parsed[f];el.classList.add('autofilled');setTimeout(()=>el.classList.remove('autofilled'),600);}
+    });
+    if(parsed.name&&parsed.name.trim()&&!document.getElementById('p-name').value)
+      document.getElementById('p-name').value=parsed.name.trim();
+    setScanStatus('success','Label scanned — check values below.');
+  } catch(err){
+    setScanStatus('error','Could not read label. Please fill manually.');
+  }
+}
+</script>
